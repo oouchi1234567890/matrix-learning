@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>2,000項目</strong> ・ <strong>重複なし</strong> ・ <strong>端末に合わせた周回時間・残り時間</strong>
+  <strong>160項目</strong> ・ <strong>重複なし</strong> ・ <strong>端末に合わせた周回時間・残り時間</strong>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 ## <img src="docs/icons/book-open.svg" width="24" alt="Book Open"> このアプリについて
 
-応用情報技術者試験やG検定に関連する情報処理・AIの学習項目を、マトリックス風のカードとして表示するブラウザアプリです。全2,000項目を一度ずつ表示してから再シャッフルするため、同じ周回内では内容が重複しません。
+応用情報技術者試験やG検定に関連する情報処理・AIの学習項目を、マトリックス風のカードとして表示するブラウザアプリです。全160項目を一度ずつ表示してから再シャッフルするため、同じ周回内では内容が重複しません。
 
 英語UIと英語コンテンツで学ぶ場合は、[English app](index_en.html)を開いてください。
 
@@ -34,18 +34,18 @@
 
 | アイコン | 分野 | 項目数 |
 |:---:|---|---:|
-| <img src="docs/icons/bot.svg" width="22" alt="Bot"> | AI・G検定 | 700 |
-| <img src="docs/icons/computer.svg" width="22" alt="Computer"> | 応用情報・基礎技術 | 600 |
-| <img src="docs/icons/shield-check.svg" width="22" alt="Shield Check"> | セキュリティ | 300 |
-| <img src="docs/icons/database.svg" width="22" alt="Database"> | ネットワーク・DB・クラウド | 250 |
-| <img src="docs/icons/scale.svg" width="22" alt="Scale"> | 法務・倫理・マネジメント | 150 |
-|  | **合計** | **2,000** |
+| <img src="docs/icons/bot.svg" width="22" alt="Bot"> | AI・G検定 | 50 |
+| <img src="docs/icons/computer.svg" width="22" alt="Computer"> | 応用情報・基礎技術 | 50 |
+| <img src="docs/icons/shield-check.svg" width="22" alt="Shield Check"> | セキュリティ | 20 |
+| <img src="docs/icons/database.svg" width="22" alt="Database"> | ネットワーク・DB・クラウド | 25 |
+| <img src="docs/icons/scale.svg" width="22" alt="Scale"> | 法務・倫理・マネジメント | 15 |
+|  | **合計** | **160** |
 
 ## <img src="docs/icons/gauge.svg" width="24" alt="Gauge"> 主な機能
 
 | アイコン | 機能 | 内容 |
 |:---:|---|---|
-| <img src="docs/icons/shuffle.svg" width="22" alt="Shuffle"> | 重複防止 | 2,000項目を出し切ってから再シャッフル |
+| <img src="docs/icons/shuffle.svg" width="22" alt="Shuffle"> | 重複防止 | 160項目を出し切ってから再シャッフル |
 | <img src="docs/icons/gauge.svg" width="22" alt="Gauge"> | 速度調整 | 0.25倍〜3.0倍。1周の予想時間も自動表示 |
 | <img src="docs/icons/gauge.svg" width="22" alt="Gauge"> | 周回進捗 | 現在の周回・表示済み件数・割合をバーで表示 |
 | <img src="docs/icons/pause.svg" width="22" alt="Pause"> | 一時停止 | 読みたいカードを現在位置で停止・再開 |

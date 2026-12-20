@@ -292,7 +292,7 @@
       </div>
       <input id="speedControl" type="range" min="0.25" max="3" step="0.25" value="1" />
       <div class="cycle-progress" aria-live="polite">
-        <div class="progress-label" id="progressLabel">Progress 0 / 2,000 (0.0%)</div>
+        <div class="progress-label" id="progressLabel"></div>
         <div class="progress-track"><span class="progress-bar" id="progressBar"></span></div>
       </div>
     </div>
@@ -319,7 +319,8 @@
       }
       const allTerms = knowledgeTerms;
       const laneWidth = 340;
-      const cardHeight = 96;
+      const cardHeight = 110;
+      const descriptionMaxLines = 3;
       const cardsPerLane = 4;
       const frameIntervalMs = 30;
       let lanes = [];
@@ -440,6 +441,44 @@
       window.addEventListener("resize", resize);
       resize();
 
+      function fitCardText(text, maxWidth) {
+        const separator = text.indexOf(":");
+        const title = text.slice(0, separator);
+        const description = text.slice(separator + 1).trim();
+        let titleSize = 19;
+        while (titleSize > 12) {
+          ctx.font = 'bold ' + titleSize + 'px monospace';
+          if (ctx.measureText(title).width <= maxWidth) break;
+          titleSize--;
+        }
+        let lines;
+        let descriptionSize = 14;
+        for (; descriptionSize >= 9; descriptionSize--) {
+          ctx.font = descriptionSize + 'px sans-serif';
+          lines = [''];
+          for (const token of description.split(/\s+/u)) {
+            let last = lines.length - 1;
+            const candidate = lines[last] ? lines[last] + ' ' + token : token;
+            if (ctx.measureText(candidate).width <= maxWidth) { lines[last] = candidate; continue; }
+            if (lines[last]) { lines.push(''); last++; }
+            for (const char of token) {
+              if (lines[last] && ctx.measureText(lines[last] + char).width > maxWidth) { lines.push(''); last++; }
+              lines[last] += char;
+            }
+          }
+          if (lines.length <= descriptionMaxLines) break;
+        }
+        descriptionSize = Math.max(9, descriptionSize);
+        if (lines.length > descriptionMaxLines) {
+          lines = lines.slice(0, descriptionMaxLines);
+          const last = lines.length - 1;
+          const chars = [...lines[last]];
+          while (chars.length && ctx.measureText(chars.join('') + '…').width > maxWidth) chars.pop();
+          lines[last] = chars.join('') + '…';
+        }
+        return { title, titleSize, descriptionSize, lines };
+      }
+
       function draw() {
         if (isPaused) return;
         // Clear the previous frame so long text stays readable.
@@ -461,37 +500,25 @@
         }
 
         for (const lane of lanes) {
-          const separatorIndex = lane.text.indexOf(":");
-          const word = separatorIndex < 0 ? lane.text : lane.text.slice(0, separatorIndex);
-          const meaning = separatorIndex < 0 ? "" : lane.text.slice(separatorIndex + 1).trim();
+          const maxWidth = lane.width - 20;
+          if (!lane.layout || lane.layoutText !== lane.text) {
+            lane.layout = fitCardText(lane.text, maxWidth);
+            lane.layoutText = lane.text;
+          }
+          const { title, titleSize, descriptionSize, lines } = lane.layout;
 
           ctx.fillStyle = hexToRgba(palette.card, 0.88);
           ctx.fillRect(lane.x - 10, lane.y - 28, lane.width, cardHeight);
           ctx.strokeStyle = hexToRgba(palette.accent, 0.55);
           ctx.strokeRect(lane.x - 10, lane.y - 28, lane.width, cardHeight);
 
-          ctx.font = "bold 19px monospace";
+          ctx.font = 'bold ' + titleSize + 'px monospace';
           ctx.fillStyle = palette.word;
-          ctx.fillText(word, lane.x, lane.y, lane.width - 22);
+          ctx.fillText(title, lane.x, lane.y, maxWidth);
 
-          ctx.font = "14px sans-serif";
+          ctx.font = descriptionSize + 'px sans-serif';
           ctx.fillStyle = palette.accent;
-          const words = meaning.split(/\s+/);
-          const lines = [];
-          let line = "";
-          for (const nextWord of words) {
-            const candidate = line ? `${line} ${nextWord}` : nextWord;
-            if (ctx.measureText(candidate).width <= lane.width - 22 || !line) {
-              line = candidate;
-            } else {
-              lines.push(line);
-              line = nextWord;
-            }
-          }
-          if (line) lines.push(line);
-          lines.slice(0, 2).forEach((line, index) =>
-            ctx.fillText(line, lane.x, lane.y + 28 + index * 20),
-          );
+          lines.forEach((line, index) => ctx.fillText(line, lane.x, lane.y + 25 + index * 19, maxWidth));
 
           lane.y += lane.speed * speedMultiplier;
           if (lane.y > canvas.height + cardHeight) {
