@@ -19,24 +19,25 @@ Display terms and concise definitions for the JDLA G Test, artificial intelligen
 - Use relative paths so the app works from a GitHub Pages project subdirectory.
 
 [Study data]
-Provide exactly 2,000 display items:
-- AI and JDLA G Test: 700
-- Applied IT and computer-science fundamentals: 600
-- Security: 300
-- Networking, databases, and cloud: 250
-- Law, ethics, and management: 150
+Provide exactly 780 display items:
+Use the JDLA G Test syllabus (2024 v1.4) and the IPA exam specifications v5.6 and Applied IT syllabus v7.2 to find missing terms.
+- AI and JDLA G Test: 324
+- Applied IT and computer-science fundamentals: 157
+- Security: 70
+- Networking, databases, and cloud: 110
+- Law, ethics, and management: 119
 
-Format every item as “Term: concise and accurate definition.” Cover the same concepts in Japanese and English, using natural language in each version. At startup, validate each category count, the 2,000-item total, and uniqueness of every display item in JavaScript. Throw an error when validation fails.
+Use one card per term; do not inflate the total with alternate headings. Keep concepts and category order aligned in both languages, and limit each definition to 100 characters. At startup, validate definition length and normalized title uniqueness. Test category counts and the 780-item total in both versions.
 
 [Display rules]
-- Shuffle all 2,000 items with the Fisher–Yates algorithm.
+- Shuffle all 780 items with the Fisher–Yates algorithm.
 - Show each display item only once within a cycle.
-- Reshuffle only after all 2,000 items have appeared.
+- Reshuffle only after all 780 items have appeared.
 - Prevent the final item of one cycle from immediately repeating as the first item of the next cycle.
 - Arrange cards in multiple vertical lanes and prevent cards in the same lane from overlapping.
 - Calculate the number of lanes that fully fit the viewport so the leftmost and rightmost cards are never clipped.
 - Recalculate lane count, card width, and spacing when the window is resized.
-- Wrap Japanese definitions by character count and English definitions by measured word width, using no more than two lines.
+- Fit the title on one line and wrap definitions to at most three lines using measured text width. In English, prefer word boundaries.
 
 [Card design]
 - Use black as the default page background.
@@ -61,12 +62,12 @@ Format every item as “Term: concise and accurate definition.” Cover the same
 4. Upper-right: speed panel
    - Slider from 0.25x to 3.0x in 0.25x steps
    - Display the selected multiplier.
-   - Do not use a fixed baseline duration. Calculate items per second from lane count, card spacing, per-lane speed, frame interval, and selected multiplier, then estimate the duration of all 2,000 items.
+   - Do not use a fixed baseline duration. Calculate items per second from lane count, card spacing, per-lane speed, frame interval, and selected multiplier, then estimate the duration of all 780 items.
    - Calculate remaining items from current progress and display the estimated time until the current cycle ends.
    - Recalculate timing after speed changes, rotation, and resize.
-   - Display cycle number, issued item count, and percentage, such as “Cycle 1: 840 / 2,000 (42.0%).”
+   - Display cycle number, issued item count, and percentage, such as “Cycle 1: 390 / 780 (50.0%).”
    - Include a visual progress bar.
-   - After 2,000 items, increment the cycle number and restart progress with a newly shuffled order.
+   - After 780 items, increment the cycle number and restart progress with a newly shuffled order.
 
 [Interaction]
 - Clicking the study background toggles full-screen mode.
@@ -98,7 +99,7 @@ Format every item as “Term: concise and accurate definition.” Cover the same
 [Quality requirements]
 - Keep HTML, CSS, and JavaScript readable and well organized.
 - Validate that JavaScript contains no syntax errors.
-- Mechanically verify all category counts, the 2,000-item total, and 2,000 unique display strings.
+- Mechanically verify all category counts, the 780-item total, and 780 unique display strings.
 - Keep feature parity between the Japanese and English pages.
 - Visually test at desktop 1600×900 and mobile 320×568 and 390×844. Controls, cards, and buttons must not be clipped or overlap.
 - Produce a complete result that can be published directly with GitHub Pages.
@@ -107,7 +108,7 @@ Format every item as “Term: concise and accurate definition.” Cover the same
 ## Usage notes
 
 - Check terminology against authoritative syllabi such as IPA and JDLA publications.
-- When generating 2,000 items with an AI tool, generation is more reliable when data is created by subject, then merged and validated.
+- When generating 780 items with an AI tool, generation is more reliable when data is created by subject, then merged and validated.
 - When applying the prompt to an existing project, back up files first and verify both language versions in a real browser.
 
 日本語版：[PROMPT.md](PROMPT.md)

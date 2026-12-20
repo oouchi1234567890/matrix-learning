@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>2,000 items</strong> · <strong>No repeats per cycle</strong> · <strong>Device-aware cycle and remaining time</strong>
+  <strong>780 items</strong> · <strong>No repeats per cycle</strong> · <strong>Device-aware cycle and remaining time</strong>
 </p>
 
 <p align="center">
@@ -26,26 +26,30 @@
 
 ## <img src="docs/icons/book-open.svg" width="24" alt="Book Open"> About this app
 
-This browser-based study app presents IT and AI concepts related to Japan's Applied Information Technology Engineer Examination and the JDLA G Test as Matrix-style flowing cards. All 2,000 items appear once before the deck is reshuffled, so an item never repeats within the same cycle.
+This browser-based study app presents IT and AI concepts related to Japan's Applied Information Technology Engineer Examination and the JDLA G Test as Matrix-style flowing cards. All 780 items appear once before the deck is reshuffled, so an item never repeats within the same cycle.
 
 Open the [English app](index_en.html) to study with an English interface and English content.
+
+Each card covers one term, with a one-line title and a definition of up to 100 characters that wraps to at most three lines. The Japanese and English editions cover the same 780 terms.
+
+References: [JDLA G Test syllabus](https://www.jdla.org/certificate/general/) (2024 v1.4) and [IPA exam specifications and syllabuses](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html) (exam specifications v5.6 and Applied Information Technology Engineer Examination syllabus v7.2). The cards do not cover every term in these documents.
 
 ## <img src="docs/icons/bot.svg" width="24" alt="Bot"> Study areas
 
 | Icon | Area | Items |
 |:---:|---|---:|
-| <img src="docs/icons/bot.svg" width="22" alt="Bot"> | AI & JDLA G Test | 700 |
-| <img src="docs/icons/computer.svg" width="22" alt="Computer"> | Applied IT & fundamentals | 600 |
-| <img src="docs/icons/shield-check.svg" width="22" alt="Shield Check"> | Security | 300 |
-| <img src="docs/icons/database.svg" width="22" alt="Database"> | Networking, databases & cloud | 250 |
-| <img src="docs/icons/scale.svg" width="22" alt="Scale"> | Law, ethics & management | 150 |
-|  | **Total** | **2,000** |
+| <img src="docs/icons/bot.svg" width="22" alt="Bot"> | AI & JDLA G Test | 324 |
+| <img src="docs/icons/computer.svg" width="22" alt="Computer"> | Applied IT & fundamentals | 157 |
+| <img src="docs/icons/shield-check.svg" width="22" alt="Shield Check"> | Security | 70 |
+| <img src="docs/icons/database.svg" width="22" alt="Database"> | Networking, databases & cloud | 110 |
+| <img src="docs/icons/scale.svg" width="22" alt="Scale"> | Law, ethics & management | 119 |
+|  | **Total** | **780** |
 
 ## <img src="docs/icons/gauge.svg" width="24" alt="Gauge"> Key features
 
 | Icon | Feature | Description |
 |:---:|---|---|
-| <img src="docs/icons/shuffle.svg" width="22" alt="Shuffle"> | No repeats | Reshuffles only after all 2,000 items have appeared |
+| <img src="docs/icons/shuffle.svg" width="22" alt="Shuffle"> | No repeats | Reshuffles only after all 780 items have appeared |
 | <img src="docs/icons/gauge.svg" width="22" alt="Gauge"> | Speed control | Adjustable from 0.25× to 3.0× with an estimated cycle time |
 | <img src="docs/icons/gauge.svg" width="22" alt="Gauge"> | Cycle progress | Shows the cycle number, issued item count, percentage, and progress bar |
 | <img src="docs/icons/pause.svg" width="22" alt="Pause"> | Pause | Stops and resumes every card at its current position |

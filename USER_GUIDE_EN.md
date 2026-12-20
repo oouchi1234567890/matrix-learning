@@ -6,7 +6,7 @@ IT & AI Learning is a browser-based app for reviewing concepts from Japan's Appl
 
 ![IT & AI Learning main screen](docs/images/matrix-learning-overview-en.png)
 
-> **Items do not repeat within a cycle.** The app displays each of the 2,000 study items once before starting the next cycle. Cycle and remaining time are calculated from viewport size, lane count, card spacing, and speed.
+> **Items do not repeat within a cycle.** The app displays each of the 780 study items once before starting the next cycle. Cycle and remaining time are calculated from viewport size, lane count, card spacing, and speed.
 
 ## Contents
 
@@ -45,7 +45,7 @@ To use the Japanese version instead, open `index.html`.
 | Upper left | <img src="docs/icons/palette.svg" width="18" alt="Palette"> Color settings | Changes the term, definition/border, page background, and card fill colors. |
 | Upper right | <img src="docs/icons/gauge.svg" width="18" alt="Gauge"> Speed | Adjusts how quickly the cards move. |
 | Top center | <img src="docs/icons/pause.svg" width="18" alt="Pause"> Pause | Freezes every card at its current position; press again to resume. |
-| Main area | Study cards | Shows a term on the first line and a short definition below it. |
+| Main area | Study cards | Shows the title on one line and the definition (up to 100 characters) on up to three lines. |
 | Study area | <img src="docs/icons/maximize.svg" width="18" alt="Maximize"> Full screen | Click outside the control panels to toggle full-screen mode. |
 
 ## Changing colors
@@ -68,11 +68,11 @@ Click a color swatch and choose a color. Select **Restore Defaults** to return t
 - Maximum: `3.0×`
 - Step: `0.25×`
 
-The selected multiplier appears above the slider and takes effect immediately. The panel displays both the estimated duration of a complete 2,000-item cycle and the remaining time from the current position. The calculation uses the number of lanes that fit the screen, vertical card spacing, per-lane movement speed, selected multiplier, and issued item count.
+The selected multiplier appears above the slider and takes effect immediately. The panel displays both the estimated duration of a complete 780-item cycle and the remaining time from the current position. The calculation uses the number of lanes that fit the screen, vertical card spacing, per-lane movement speed, selected multiplier, and issued item count.
 
-Time therefore varies by device even at `1.0×`. As a guide, a `1600×900` viewport takes about 33 minutes per cycle, while a one-lane `390×844` smartphone takes about 2 hours 21 minutes. The estimate is recalculated after a speed change, rotation, or resize.
+Cycle time varies by device even at 1.0×. The app recalculates its estimate after a speed change, rotation, or window resize.
 
-Below the slider, a progress bar shows the current cycle number, issued item count, and percentage of all 2,000 items—for example, `Cycle 1: 840 / 2,000 (42.0%)`. After all items have appeared, the next cycle starts from the beginning with a newly shuffled order.
+Below the slider, a progress bar shows the current cycle number, issued item count, and percentage of all 780 items—for example, `Cycle 1: 390 / 780 (50.0%)`. After all items have appeared, the next cycle starts from the beginning with a newly shuffled order.
 
 ## Pausing and resuming
 
@@ -98,18 +98,20 @@ After five seconds without mouse, touch, or keyboard input, the color panel, spe
 
 ## How study items are displayed
 
-<img src="docs/icons/shuffle.svg" width="22" alt="Shuffle"> The app shuffles all 2,000 items and prevents repeats within the current cycle. Once an item has appeared, it cannot appear again until the cycle is complete.
+Each card covers one term, with a one-line title and a definition of up to 100 characters that wraps to at most three lines. The Japanese and English editions cover the same 780 terms.
+
+<img src="docs/icons/shuffle.svg" width="22" alt="Shuffle"> The app shuffles all 780 items and prevents repeats within the current cycle. Once an item has appeared, it cannot appear again until the cycle is complete.
 
 | Area | Items |
 |---|---:|
-| AI & JDLA G Test | 700 |
-| Applied IT & fundamentals | 600 |
-| Security | 300 |
-| Networking, databases & cloud | 250 |
-| Law, ethics & management | 150 |
-| **Total** | **2,000** |
+| AI & JDLA G Test | 324 |
+| Applied IT & fundamentals | 157 |
+| Security | 70 |
+| Networking, databases & cloud | 110 |
+| Law, ethics & management | 119 |
+| **Total** | **780** |
 
-After all 2,000 items have appeared, the app reshuffles the deck and begins a new cycle. Cycle and remaining time update for the current viewport and speed.
+After all 780 items have appeared, the app reshuffles the deck and begins a new cycle. Cycle and remaining time update for the current viewport and speed.
 
 ## Publishing with GitHub Pages
 
