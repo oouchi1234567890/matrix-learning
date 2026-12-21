@@ -507,10 +507,14 @@
           }
           const { title, titleSize, descriptionSize, lines } = lane.layout;
 
+          const cardX = lane.x - 10;
+          const cardY = lane.y - 28;
           ctx.fillStyle = hexToRgba(palette.card, 0.88);
-          ctx.fillRect(lane.x - 10, lane.y - 28, lane.width, cardHeight);
           ctx.strokeStyle = hexToRgba(palette.accent, 0.55);
-          ctx.strokeRect(lane.x - 10, lane.y - 28, lane.width, cardHeight);
+          ctx.beginPath();
+          ctx.roundRect(cardX, cardY, lane.width, cardHeight, 12);
+          ctx.fill();
+          ctx.stroke();
 
           ctx.font = 'bold ' + titleSize + 'px monospace';
           ctx.fillStyle = palette.word;
